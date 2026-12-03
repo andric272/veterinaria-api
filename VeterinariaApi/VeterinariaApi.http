@@ -1,0 +1,77 @@
+@VeterinariaApi_HostAddress = http://localhost:5066
+
+### 1. Registrar primer dueño (HTTP 201)
+POST {{VeterinariaApi_HostAddress}}/api/duenos
+Content-Type: application/json
+
+{
+  "nombre": "Carlos Pérez",
+  "telefono": "555-1234"
+}
+
+### 2. Registrar segundo dueño (HTTP 201)
+POST {{VeterinariaApi_HostAddress}}/api/duenos
+Content-Type: application/json
+
+{
+  "nombre": "María López",
+  "telefono": "555-5678"
+}
+
+### Listar todos los dueños (HTTP 200)
+GET {{VeterinariaApi_HostAddress}}/api/duenos
+Accept: application/json
+
+### 3. Registrar mascota 1 para dueño 1 (HTTP 201)
+POST {{VeterinariaApi_HostAddress}}/api/mascotas
+Content-Type: application/json
+
+{
+  "nombre": "Firulais",
+  "especie": "Perro",
+  "idDueno": 1
+}
+
+### 4. Registrar mascota 2 para dueño 1 (HTTP 201)
+POST {{VeterinariaApi_HostAddress}}/api/mascotas
+Content-Type: application/json
+
+{
+  "nombre": "Michi",
+  "especie": "Gato",
+  "idDueno": 1
+}
+
+### 5. Registrar mascota 3 para dueño 2 (HTTP 201)
+POST {{VeterinariaApi_HostAddress}}/api/mascotas
+Content-Type: application/json
+
+{
+  "nombre": "Max",
+  "especie": "Perro",
+  "idDueno": 2
+}
+
+### 6. Consultar todas las mascotas y comprobar NombreDueno (HTTP 200)
+GET {{VeterinariaApi_HostAddress}}/api/mascotas
+Accept: application/json
+
+### 7. Filtrar mascotas por dueño (idDueno=1) (HTTP 200)
+GET {{VeterinariaApi_HostAddress}}/api/mascotas?idDueno=1
+Accept: application/json
+
+### 8. Intentar registrar mascota con dueño inexistente (HTTP 404)
+POST {{VeterinariaApi_HostAddress}}/api/mascotas
+Content-Type: application/json
+
+{
+  "nombre": "Fantasma",
+  "especie": "Gato",
+  "idDueno": 999
+}
+
+### 9. Eliminar una mascota existente (HTTP 204)
+DELETE {{VeterinariaApi_HostAddress}}/api/mascotas/1
+
+### 10. Repetir eliminación de la misma mascota (HTTP 404)
+DELETE {{VeterinariaApi_HostAddress}}/api/mascotas/1
